@@ -111,6 +111,26 @@
 
     <!-- @include footer -->
     <footer class="x-footer">
+        <div class="x-wrap x-signup">
+            <div class="x-signup__copy">
+                <p class="x-signup__h">Get the order-by dates</p>
+                <p>One short email before each presentation season, with the date to order by and any club offers. No spam.</p>
+            </div>
+            <form class="x-signup__form" id="signupForm" data-signup-form>
+                <input type="hidden" name="access_key" value="283d11cd-6ec5-41d0-a93c-303af0ec4f27" />
+                <input type="hidden" name="subject" value="Email list sign-up" />
+                <input type="hidden" name="from_name" value="SportsGift website" />
+                <input type="checkbox" name="botcheck" class="x-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <label class="x-sr" for="su-name">Name</label>
+                <input id="su-name" name="name" type="text" placeholder="Name" autocomplete="name" required />
+                <label class="x-sr" for="su-email">Email</label>
+                <input id="su-email" name="email" type="email" placeholder="Email" autocomplete="email" required />
+                <label class="x-sr" for="su-org">Club, school or business</label>
+                <input id="su-org" name="organisation" type="text" placeholder="Club or school (optional)" autocomplete="organization" />
+                <button class="x-btn x-btn--primary" type="submit">Sign up</button>
+                <p class="x-signup__status" role="status" hidden></p>
+            </form>
+        </div>
         <div class="x-wrap x-footer__top">
             <div class="x-footer__brand">
                 <a href="index.html" class="x-footer__logo" aria-label="SportsGift Trophies home"><img src="BRAND_ASSETS/sportsgift-logo-240.webp" alt="SportsGift Trophies" width="181" height="240" loading="lazy" decoding="async"></a>

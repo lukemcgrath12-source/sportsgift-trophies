@@ -121,6 +121,25 @@
     });
   });
 
+  /* ---------- Email list sign-up (footer, Web3Forms) ---------- */
+  $$('form[data-signup-form]').forEach(function (form) {
+    var btn = $('[type="submit"]', form);
+    var status = $('.x-signup__status', form);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (btn) { btn.disabled = true; btn.textContent = 'Signing up…'; }
+      var done = function (ok) {
+        if (status) { status.hidden = false; status.textContent = ok ? "You're on the list. We'll email you before each season." : 'Something went wrong. Please try again or call (02) 9540 1000.'; }
+        if (btn) { btn.disabled = false; btn.textContent = 'Sign up'; }
+        if (ok) { form.reset(); sgTrack('email_signup', { page: location.pathname }); }
+      };
+      fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form) })
+        .then(function (res) { return res.json(); })
+        .then(function (json) { done(!!(json && json.success)); })
+        .catch(function () { done(false); });
+    });
+  });
+
   /* ---------- Products: filter catalogues by sport (deep links like #netball work) ---------- */
   var grid = $('#catGrid');
   if (grid) {
