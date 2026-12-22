@@ -15,6 +15,10 @@
     {
       "source": "/links",
       "destination": "/links.html"
+    },
+    {
+      "source": "/review",
+      "destination": "/review.html"
     }
   ]
 }
