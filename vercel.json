@@ -81,6 +81,21 @@
       "permanent": true
     },
     {
+      "source": "/oztag-trophies",
+      "destination": "/oztag-trophies.html",
+      "permanent": true
+    },
+    {
+      "source": "/carnival-trophies",
+      "destination": "/carnival-trophies.html",
+      "permanent": true
+    },
+    {
+      "source": "/name-badges",
+      "destination": "/name-badges.html",
+      "permanent": true
+    },
+    {
       "source": "/school-awards",
       "destination": "/school-awards.html",
       "permanent": true
