@@ -95,6 +95,127 @@
     });
   });
 
+  /* ---------- Quote list: pick products, send them with the quote form ---------- */
+  var QKEY = 'sg_quote_list';
+  var quoteList = [];
+  try { quoteList = JSON.parse(localStorage.getItem(QKEY) || '[]'); if (!Array.isArray(quoteList)) quoteList = []; } catch (e) { quoteList = []; }
+  var qForms = $$('form[data-quote-form]');
+  var qTiles = [];
+  var qIndex = function (code) { for (var i = 0; i < quoteList.length; i++) if (quoteList[i].code === code) return i; return -1; };
+  var qSave = function () { try { localStorage.setItem(QKEY, JSON.stringify(quoteList)); } catch (e) {} };
+  var qSay = function (msg) { $$('[data-ql-status]').forEach(function (n) { n.textContent = msg; }); };
+  var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+  var qLine = function (p) { return p.qty + ' x ' + (p.name ? p.name + ' (' + p.code + ')' : p.code) + (p.note ? ', ' + p.note : ''); };
+
+  var qDraw = function () {
+    qForms.forEach(function (form) {
+      var box = $('[data-quote-list]', form);
+      if (!box) return;
+      box.hidden = false;
+      var ul = $('[data-ql-items]', box);
+      ul.textContent = '';
+      quoteList.forEach(function (p) {
+        var li = el('li', 'x-ql__item');
+        if (p.img) { var im = el('img'); im.src = p.img; im.alt = ''; im.width = 56; im.height = 56; li.appendChild(im); }
+        var t = el('span', 'x-ql__name', p.name || p.code);
+        if (p.name) t.appendChild(el('small', '', p.code));
+        li.appendChild(t);
+        var rm = el('button', 'x-ql__rm', 'Remove'); rm.type = 'button'; rm.setAttribute('aria-label', 'Remove ' + (p.name || p.code));
+        rm.addEventListener('click', function () { qToggle(p); var c = $('[data-ql-code]', box); if (c) c.focus(); });
+        li.appendChild(rm);
+        var f = el('span', 'x-ql__fields');
+        var q = el('input'); q.type = 'number'; q.min = 1; q.max = 9999; q.value = p.qty; q.inputMode = 'numeric'; q.setAttribute('aria-label', 'Quantity of ' + (p.name || p.code));
+        q.addEventListener('change', function () { p.qty = Math.min(9999, Math.max(1, parseInt(q.value, 10) || 1)); q.value = p.qty; qSave(); });
+        var n = el('input'); n.type = 'text'; n.maxLength = 120; n.value = p.note || ''; n.placeholder = 'Size or colour'; n.setAttribute('aria-label', 'Size, colour or note for ' + (p.name || p.code));
+        n.addEventListener('input', function () { p.note = n.value.trim(); qSave(); });
+        f.appendChild(el('span', 'x-ql__q', 'Qty')); f.appendChild(q); f.appendChild(n);
+        li.appendChild(f);
+        ul.appendChild(li);
+      });
+      $$('[data-ql-hide]', form).forEach(function (g) { g.hidden = quoteList.length > 0; var s = $('select', g); if (s) s.disabled = quoteList.length > 0; });
+    });
+    qTiles.forEach(function (t) {
+      var on = qIndex(t.p.code) > -1;
+      t.li.classList.toggle('is-picked', on);
+      t.b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      t.b.textContent = on ? 'Added' : 'Add to quote';
+    });
+    $$('header .cta-button, .x-mbar__quote').forEach(function (a) { a.textContent = quoteList.length ? 'Your quote (' + quoteList.length + ')' : 'Get a quote'; });
+  };
+  var qToggle = function (p) {
+    var i = qIndex(p.code);
+    if (i > -1) { quoteList.splice(i, 1); qSay((p.name || p.code) + ' removed from your quote.'); }
+    else { quoteList.push({ code: p.code, name: p.name || '', img: p.img || '', qty: 1, note: '' }); qSay((p.name || p.code) + ' added to your quote.'); sgTrack('quote_item_added', { item: p.code.slice(0, 60), page: location.pathname }); }
+    qSave(); qDraw();
+  };
+
+  $$('.x-prod').forEach(function (li) {
+    var img = $('img', li), name = $('.x-prod__name', li), code = $('.x-prod__code', li);
+    if (!name || !code) return;
+    var p = { code: code.textContent.trim(), name: /medals/.test(location.pathname) && img ? img.alt : name.textContent.trim(), img: img ? img.getAttribute('src') : '' };
+    var b = el('button', 'x-prod__add'); b.type = 'button'; b.setAttribute('aria-label', 'Add ' + p.name + ' to your quote');
+    b.addEventListener('click', function () { qToggle(p); });
+    li.appendChild(b);
+    qTiles.push({ li: li, b: b, p: p });
+  });
+  // On pages with their own form, "Your quote" goes straight to it
+  if ($('#quote form[data-quote-form]')) $$('header .cta-button, .x-mbar__quote').forEach(function (a) { a.setAttribute('href', '#quote'); });
+  if (qTiles.length) $$('.x-prods__note').forEach(function (n) { n.textContent = "Tap the ones you like, then send them with your quote request. We'll confirm price and availability."; });
+
+  qForms.forEach(function (form) {
+    var input = $('[data-ql-code]', form), add = $('[data-ql-add]', form);
+    if (input && add) {
+      var addCode = function () {
+        var c = input.value.trim().replace(/\s+/g, ' ').slice(0, 60).toUpperCase();
+        if (c && qIndex(c) < 0) qToggle({ code: c });
+        input.value = ''; input.focus();
+      };
+      add.addEventListener('click', addCode);
+      input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addCode(); } });
+    }
+    var date = $('[name="event_date"]', form), soon = $('[data-soon]', form);
+    if (date) {
+      var d = new Date(), pad = function (n) { return (n < 10 ? '0' : '') + n; };
+      date.min = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      if (soon) date.addEventListener('change', function () { var t = Date.parse(date.value + 'T00:00'); soon.hidden = !(t && t - Date.now() < 14 * 864e5); });
+    }
+  });
+  qDraw();
+  window.addEventListener('storage', function (e) { if (e.key === QKEY) { try { quoteList = JSON.parse(e.newValue || '[]'); } catch (x) {} qDraw(); } });
+
+  // What the shop receives: products first, blanks left out, and a subject line that says who and when
+  var quoteData = function (form) {
+    var code = $('[data-ql-code]', form);
+    if (code && code.value.trim()) $('[data-ql-add]', form).click();
+    var raw = new FormData(form), out = new FormData();
+    var get = function (k) { return String(raw.get(k) || '').trim(); };
+    var day = '';
+    if (get('event_date')) day = new Date(get('event_date') + 'T00:00').toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).replace(',', '');
+    var page = (get('subject').match(/\(([^)]*)\)\s*$/) || [])[1] || 'Website';
+    var bits = [get('organisation') || get('name')];
+    if (day) bits.push('needed ' + day);
+    if (quoteList.length) bits.push(quoteList.length + (quoteList.length === 1 ? ' product' : ' products'));
+    out.append('access_key', get('access_key'));
+    out.append('subject', 'New Quote Request: ' + bits.join(', '));
+    out.append('from_name', 'SportsGift website');
+    var put = function (label, v) { if (v) out.append(label, v); };
+    out.append('name', get('name')); out.append('email', get('email'));
+    put('Phone', get('phone')); put('Club or organisation', get('organisation')); put('Date needed', day);
+    put('Products', quoteList.map(qLine).join('\n'));
+    put('Engraving', get('engraving')); put('Sport or category', get('sport')); put('Rough quantity', get('quantity')); put('Interested in', get('product_interest'));
+    put('Message', get('message')); put('Email and text offers', get('marketing_opt_in')); put('Sent from', page);
+    if (raw.get('botcheck')) out.append('botcheck', 'on');
+    return out;
+  };
+
+  // Thank-you page: show what was sent
+  var sent = $('[data-quote-sent]');
+  if (sent) {
+    var lines = [];
+    try { lines = JSON.parse(sessionStorage.getItem('sg_quote_sent') || '[]'); } catch (e) {}
+    if (lines.length) { lines.forEach(function (l) { $('ul', sent).appendChild(el('li', '', l)); }); sent.hidden = false; }
+  }
+
   /* ---------- Quote forms (Web3Forms) ---------- */
   // Every quote form has data-quote-form. Success goes to the thank-you page (counted in analytics).
   $$('form[data-quote-form]').forEach(function (form) {
@@ -109,11 +230,12 @@
         if (status) { status.textContent = 'Something went wrong. Please try again or call (02) 9540 1000.'; status.hidden = false; }
         if (btn) { btn.disabled = false; btn.textContent = label; }
       };
-      fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form) })
+      fetch('https://api.web3forms.com/submit', { method: 'POST', body: quoteData(form) })
         .then(function (res) { return res.json(); })
         .then(function (json) {
           if (!json || !json.success) return fail();
-          sgTrack('quote_submitted', { form: form.id, page: location.pathname });
+          sgTrack('quote_submitted', { form: form.id, page: location.pathname, items: quoteList.length });
+          try { sessionStorage.setItem('sg_quote_sent', JSON.stringify(quoteList.map(qLine))); localStorage.removeItem(QKEY); } catch (e) {}
           var from = location.pathname.replace(/^\//, '') || 'index.html';
           window.location.href = 'thank-you.html?from=' + encodeURIComponent(from);
         })

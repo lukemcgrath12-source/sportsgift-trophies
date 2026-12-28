@@ -362,59 +362,76 @@
                 <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>No hidden costs</span>
             </div>
             <div class="modal-body">
-                <form class="contact-form" id="quoteForm" data-quote-form>
-                    <input type="hidden" name="access_key" value="283d11cd-6ec5-41d0-a93c-303af0ec4f27" />
-                    <input type="hidden" name="subject" value="New Quote Request – SportsGift Trophies (Homepage)" />
-                    <input type="hidden" name="redirect" value="" />
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="index-name">Your Name *</label>
-                            <input id="index-name" type="text" name="name" placeholder="Jane Smith" required>
+                <!-- @include quote-form subject="Homepage" -->
+    <form id="quote-form" data-quote-form>
+                        <input type="hidden" name="access_key" value="283d11cd-6ec5-41d0-a93c-303af0ec4f27" />
+                        <input type="hidden" name="subject" value="New Quote Request – SportsGift Trophies (Homepage)">
+                        <input type="hidden" name="redirect" value="" />
+                        <input type="checkbox" name="botcheck" class="x-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+                        <div class="x-ql" data-quote-list hidden>
+                            <p class="x-ql__h">Products for your quote <span>(optional)</span></p>
+                            <ul class="x-ql__items" data-ql-items></ul>
+                            <div class="x-ql__add">
+                                <label for="quote-code">Seen one in a catalogue? Add its code</label>
+                                <div class="x-ql__row"><input id="quote-code" type="text" placeholder="e.g. A2030B" autocomplete="off" data-ql-code><button type="button" class="x-ql__btn" data-ql-add>Add</button></div>
+                            </div>
+                            <p class="x-sr" role="status" data-ql-status></p>
+                        </div>
+
+                        <div class="form-row2">
+                            <div class="form-group"><label for="contact-name">Full name *</label><input id="contact-name" type="text" name="name" placeholder="Jane Smith" required></div>
+                            <div class="form-group"><label for="contact-email">Email address *</label><input id="contact-email" type="email" name="email" placeholder="you@example.com" required></div>
+                        </div>
+                        <div class="form-row2">
+                            <div class="form-group"><label for="contact-phone">Phone number</label><input id="contact-phone" type="tel" name="phone" placeholder="0400 000 000"></div>
+                            <div class="form-group"><label for="contact-organisation">Organisation / club name</label><input id="contact-organisation" type="text" name="organisation" placeholder="e.g. Gymea FC"></div>
+                        </div>
+                        <div class="form-row2">
+                            <div class="form-group">
+                                <label for="contact-sport">Sport / category</label>
+                                <select id="contact-sport" name="sport">
+                                    <option value="">Select…</option>
+                                    <option>Aussie Rules</option><option>Basketball</option><option>Cricket</option><option>Dance</option><option>Football</option><option>Netball</option><option>Oztag</option><option>Rugby</option>
+                                    <option>Swimming</option><option>Athletics</option><option>Tennis</option>
+                                    <option>Golf</option><option>Multi-sport</option><option>School</option>
+                                    <option>Corporate</option><option>Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group" data-ql-hide>
+                                <label for="contact-quantity">Approximate quantity</label>
+                                <select id="contact-quantity" name="quantity">
+                                    <option value="">Select…</option>
+                                    <option>1-10</option><option>11-25</option><option>26-50</option>
+                                    <option>51-100</option><option>100+</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row2">
+                            <div class="form-group"><label for="contact-event_date">Event / presentation date</label><input id="contact-event_date" type="date" name="event_date"><p class="x-soon" role="status" data-soon hidden>That's close. Please call <a href="tel:0295401000">(02) 9540 1000</a> as well so we can check what's possible.</p></div>
+                            <div class="form-group" data-ql-hide>
+                                <label for="contact-product_interest">Product interest</label>
+                                <select id="contact-product_interest" name="product_interest">
+                                    <option value="">Select…</option>
+                                    <option>Trophies</option><option>Medals</option><option>Plaques &amp; Shields</option>
+                                    <option>Perpetual Awards</option><option>Drinkware</option><option>Name Badges</option>
+                                    <option>Not sure yet</option>
+                                </select>
+                            </div>
                         </div>
                         <div class="form-group">
-                            <label for="index-phone">Phone</label>
-                            <input id="index-phone" type="tel" name="phone" placeholder="0400 000 000">
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="index-email">Email Address *</label>
-                            <input id="index-email" type="email" name="email" placeholder="jane@example.com" required>
+                            <label for="contact-engraving">Engraving text</label>
+                            <textarea id="contact-engraving" class="x-short" name="engraving" placeholder="Club name, award titles, year. Player names can come later."></textarea>
                         </div>
                         <div class="form-group">
-                            <label for="index-organisation">Organisation</label>
-                            <input id="index-organisation" type="text" name="organisation" placeholder="North Sydney Football Club">
+                            <label for="contact-message">Anything else we should know?</label>
+                            <textarea id="contact-message" name="message" placeholder="Sizes, colours, budget or questions"></textarea>
                         </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="index-product_type">Product Type *</label>
-                            <select id="index-product_type" name="product_type" required>
-                                <option value="">Select…</option>
-                                <option>Trophy</option>
-                                <option>Medal</option>
-                                <option>Plaque</option>
-                                <option>Shield</option>
-                                <option>Glass Award</option>
-                                <option>Other</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="index-quantity">Quantity *</label>
-                            <input id="index-quantity" type="number" name="quantity" min="1" placeholder="e.g. 50" required>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="index-message">Tell Us About the Job</label>
-                        <textarea id="index-message" name="message" placeholder="Describe your award, engraving text, colours, logo requirements…"></textarea>
-                    </div>
-                    <label class="x-optin"><input type="checkbox" name="marketing_opt_in" value="Yes"><span>Send me order-by dates and club offers by email or text. Opt out any time.</span></label>
-                    <div class="form-group" style="margin-bottom:0;">
-                        <button type="submit" id="quoteSubmitBtn">Get My Free Quote</button>
-                    </div>
-                    <p class="form-reassure">We usually reply the <strong>same day</strong>. Or call <a href="tel:0295401000" style="color:var(--cyan);font-weight:600;">(02) 9540 1000</a>.</p>
-                    <p class="form-status" role="alert" hidden></p>
-                </form>
+                        <label class="x-optin"><input type="checkbox" name="marketing_opt_in" value="Yes"><span>Send me order-by dates and club offers by email or text. Opt out any time.</span></label>
+                        <button type="submit" class="form-submit">Send quote request</button>
+                        <p class="form-status" role="alert" hidden></p>
+                    </form>
+    <!-- @end quote-form -->
             </div>
         </div>
     </div>

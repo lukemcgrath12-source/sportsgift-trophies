@@ -2,6 +2,17 @@
                         <input type="hidden" name="access_key" value="283d11cd-6ec5-41d0-a93c-303af0ec4f27" />
                         <input type="hidden" name="subject" value="New Quote Request – SportsGift Trophies ({{subject}})">
                         <input type="hidden" name="redirect" value="" />
+                        <input type="checkbox" name="botcheck" class="x-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+                        <div class="x-ql" data-quote-list hidden>
+                            <p class="x-ql__h">Products for your quote <span>(optional)</span></p>
+                            <ul class="x-ql__items" data-ql-items></ul>
+                            <div class="x-ql__add">
+                                <label for="quote-code">Seen one in a catalogue? Add its code</label>
+                                <div class="x-ql__row"><input id="quote-code" type="text" placeholder="e.g. A2030B" autocomplete="off" data-ql-code><button type="button" class="x-ql__btn" data-ql-add>Add</button></div>
+                            </div>
+                            <p class="x-sr" role="status" data-ql-status></p>
+                        </div>
 
                         <div class="form-row2">
                             <div class="form-group"><label for="contact-name">Full name *</label><input id="contact-name" type="text" name="name" placeholder="Jane Smith" required></div>
@@ -22,7 +33,7 @@
                                     <option>Corporate</option><option>Other</option>
                                 </select>
                             </div>
-                            <div class="form-group">
+                            <div class="form-group" data-ql-hide>
                                 <label for="contact-quantity">Approximate quantity</label>
                                 <select id="contact-quantity" name="quantity">
                                     <option value="">Select…</option>
@@ -32,8 +43,8 @@
                             </div>
                         </div>
                         <div class="form-row2">
-                            <div class="form-group"><label for="contact-event_date">Event / presentation date</label><input id="contact-event_date" type="date" name="event_date"></div>
-                            <div class="form-group">
+                            <div class="form-group"><label for="contact-event_date">Event / presentation date</label><input id="contact-event_date" type="date" name="event_date"><p class="x-soon" role="status" data-soon hidden>That's close. Please call <a href="tel:0295401000">(02) 9540 1000</a> as well so we can check what's possible.</p></div>
+                            <div class="form-group" data-ql-hide>
                                 <label for="contact-product_interest">Product interest</label>
                                 <select id="contact-product_interest" name="product_interest">
                                     <option value="">Select…</option>
@@ -44,8 +55,12 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <label for="contact-message">Message / additional details</label>
-                            <textarea id="contact-message" name="message" placeholder="Tell us more about your order, deadlines, or anything else we should know…"></textarea>
+                            <label for="contact-engraving">Engraving text</label>
+                            <textarea id="contact-engraving" class="x-short" name="engraving" placeholder="Club name, award titles, year. Player names can come later."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">Anything else we should know?</label>
+                            <textarea id="contact-message" name="message" placeholder="Sizes, colours, budget or questions"></textarea>
                         </div>
                         <label class="x-optin"><input type="checkbox" name="marketing_opt_in" value="Yes"><span>Send me order-by dates and club offers by email or text. Opt out any time.</span></label>
                         <button type="submit" class="form-submit">Send quote request</button>
