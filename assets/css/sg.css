@@ -1,3 +1,11 @@
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/poppins-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url('../fonts/poppins-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url('../fonts/poppins-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/poppins-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:900;font-display:swap;src:url('../fonts/poppins-latin-900-normal.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/nunito-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:swap;src:url('../fonts/nunito-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/nunito-latin-700-normal.woff2') format('woff2')}
 /* ===== Layer 0: base and legacy component styles (formerly inline on each page) ===== */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 :root { --navy: #0D4E7A; --navy-deep: #0A3D61; --midblue: #1874AA; --cyan: #2BBCD6; --cyan-light: #7DD9EC; --ice: #F4F8FA; --white: #FFFFFF; --text: #333333; --text-light: #666666; }
@@ -697,3 +705,6 @@ section.x-hero { padding-top: 110px; padding-bottom: 110px; }
 .x-rev figcaption { margin-top: auto; display: flex; flex-direction: column; font-size: 15px; color: var(--muted); }
 .x-rev figcaption b { color: var(--deep); }
 @media (max-width: 900px) { .x-prods { grid-template-columns: 1fr 1fr; gap: 10px; } .x-prod { padding: 10px 12px 14px; } .x-revs { grid-template-columns: 1fr; } }
+
+.x-rail-more { margin: 26px 0 0; font-size: 15px; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; }
+.x-rail-more a { color: var(--deep); font-weight: 700; text-underline-offset: 4px; padding: 8px 0; }
