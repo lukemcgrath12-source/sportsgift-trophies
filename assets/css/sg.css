@@ -677,3 +677,7 @@ section.x-hero { padding-top: 110px; padding-bottom: 110px; }
 .x-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 980px) { .x-signup { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .x-signup__form { grid-template-columns: 1fr; } }
+
+/* Marketing opt-in on quote forms */
+.x-optin { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 18px; font-size: 14.5px; line-height: 1.5; color: var(--text); cursor: pointer; }
+.x-optin input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--cyan); }
