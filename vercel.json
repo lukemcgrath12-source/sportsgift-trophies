@@ -114,6 +114,10 @@
     {
       "source": "/review",
       "destination": "/review.html"
+    },
+    {
+      "source": "/google-review",
+      "destination": "/google-review.html"
     }
   ],
   "headers": [
