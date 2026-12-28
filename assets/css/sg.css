@@ -778,3 +778,4 @@ section.x-hero { padding-top: 110px; padding-bottom: 110px; }
 [data-step]:focus { outline: none; }
 @media (max-width: 480px) { .x-stepnav .form-submit { padding-left: 12px; padding-right: 12px; } .x-back { padding: 0 18px; } }
 @media (max-width: 480px) { .x-ql__fields { grid-template-columns: auto 1fr; } .x-ql__fields > :last-child { grid-column: 1 / -1; } }
+.x-nopay { margin: 12px 0 0; text-align: center; font-size: 14.5px; color: var(--muted); }
