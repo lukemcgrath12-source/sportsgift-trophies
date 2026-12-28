@@ -681,3 +681,19 @@ section.x-hero { padding-top: 110px; padding-bottom: 110px; }
 /* Marketing opt-in on quote forms */
 .x-optin { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 18px; font-size: 14.5px; line-height: 1.5; color: var(--text); cursor: pointer; }
 .x-optin input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--cyan); }
+
+/* Catalogue product grid */
+.x-prods { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.x-prod { display: flex; flex-direction: column; background: var(--white); border-radius: var(--radius); padding: 14px 16px 18px; }
+.x-prod__img img { width: 100%; height: auto; display: block; }
+.x-prod__name { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 16px; color: var(--deep); margin-top: 8px; }
+.x-prod__code { font-size: 14px; color: var(--muted); line-height: 1.45; }
+.x-prods__note { margin: 24px 0 0; color: var(--muted); font-size: 16px; }
+/* Google reviews */
+.x-revs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.x-rev { margin: 0; background: var(--white); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+.x-rev__stars { color: #F5B301; font-size: 18px; letter-spacing: 2px; line-height: 1; }
+.x-rev blockquote { margin: 0; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 19px; line-height: 1.4; color: var(--deep); }
+.x-rev figcaption { margin-top: auto; display: flex; flex-direction: column; font-size: 15px; color: var(--muted); }
+.x-rev figcaption b { color: var(--deep); }
+@media (max-width: 900px) { .x-prods { grid-template-columns: 1fr 1fr; gap: 10px; } .x-prod { padding: 10px 12px 14px; } .x-revs { grid-template-columns: 1fr; } }
