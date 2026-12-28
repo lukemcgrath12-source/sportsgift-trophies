@@ -75,6 +75,29 @@
         </div>
     </section>
 
+    <section class="x-section x-section--ice">
+        <div class="x-wrap">
+            <div class="x-head">
+                <div>
+                    <p class="x-eyebrow">From the 2026 catalogues</p>
+                    <h2 class="x-pair">Football trophies. <span>Balls, boots and cups.</span></h2>
+                </div>
+                <a class="x-link" href="catalogues/2026-tcd-football.pdf" target="_blank" rel="noopener">Open the full catalogue</a>
+            </div>
+            <ul class="x-prods">
+                <li class="x-prod" data-sizes="120mm (A4080A)|140mm (A4080B)|160mm (A4080C)"><span class="x-prod__img"><img loading="lazy" decoding="async" src="assets/images/opt/p-football-a4080.webp" width="600" height="600" alt="Stockade football trophy"></span><span class="x-prod__name">Stockade</span><span class="x-prod__code">A4080, 120 to 160mm</span></li>
+                <li class="x-prod" data-sizes="150mm (NV904A)|175mm (NV904B)|200mm (NV904C)"><span class="x-prod__img"><img loading="lazy" decoding="async" src="assets/images/opt/p-football-nv904.webp" width="600" height="600" alt="Nova football trophy"></span><span class="x-prod__name">Nova</span><span class="x-prod__code">NV904, 150 to 200mm</span></li>
+                <li class="x-prod" data-sizes="120mm (10080A)|140mm (10080B)|160mm (10080C)"><span class="x-prod__img"><img loading="lazy" decoding="async" src="assets/images/opt/p-football-10080.webp" width="600" height="600" alt="Viper football trophy"></span><span class="x-prod__name">Viper</span><span class="x-prod__code">10080, 120 to 160mm</span></li>
+                <li class="x-prod"><span class="x-prod__img"><img loading="lazy" decoding="async" src="assets/images/opt/p-football-a3204.webp" width="600" height="600" alt="Salvo 3D Ball football trophy"></span><span class="x-prod__name">Salvo 3D Ball</span><span class="x-prod__code">A3204, 160mm</span></li>
+                <li class="x-prod" data-sizes="125mm (35004A)|150mm (35004B)"><span class="x-prod__img"><img loading="lazy" decoding="async" src="assets/images/opt/p-football-35004.webp" width="600" height="600" alt="Ultra Black football trophy"></span><span class="x-prod__name">Ultra Black</span><span class="x-prod__code">35004, 125 to 150mm</span></li>
+                <li class="x-prod" data-sizes="125mm (35080A)|150mm (35080B)"><span class="x-prod__img"><img loading="lazy" decoding="async" src="assets/images/opt/p-football-35080.webp" width="600" height="600" alt="Ultra White football trophy"></span><span class="x-prod__name">Ultra White</span><span class="x-prod__code">35080, 125 to 150mm</span></li>
+                <li class="x-prod" data-sizes="120mm (A2838A)|140mm (A2838B)|160mm (A2838C)"><span class="x-prod__img"><img loading="lazy" decoding="async" src="assets/images/opt/p-football-a2838.webp" width="600" height="600" alt="Pearl football trophy"></span><span class="x-prod__name">Pearl</span><span class="x-prod__code">A2838, 120 to 160mm</span></li>
+                <li class="x-prod" data-sizes="180mm (PH138A)|200mm (PH138B)|225mm (PH138C)"><span class="x-prod__img"><img loading="lazy" decoding="async" src="assets/images/opt/p-football-ph138.webp" width="600" height="600" alt="Shadowcrest football trophy"></span><span class="x-prod__name">Shadowcrest</span><span class="x-prod__code">PH138, 180 to 225mm</span></li>
+            </ul>
+            <p class="x-prods__note">See one you like? Put the code in your quote request. We'll confirm price and availability.</p>
+        </div>
+    </section>
+
     <section class="x-section">
         <div class="x-wrap x-faq">
             <div>
@@ -110,33 +133,41 @@
                         <input type="hidden" name="redirect" value="" />
                         <input type="checkbox" name="botcheck" class="x-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-                        <div class="x-ql" data-quote-list hidden>
-                            <p class="x-ql__h">Products for your quote <span>(optional)</span></p>
-                            <ul class="x-ql__items" data-ql-items></ul>
-                            <div class="x-ql__add">
-                                <label for="quote-code">Seen one in a catalogue? Add its code</label>
-                                <div class="x-ql__row"><input id="quote-code" type="text" placeholder="e.g. A2030B" autocomplete="off" data-ql-code><button type="button" class="x-ql__btn" data-ql-add>Add</button></div>
-                            </div>
-                            <p class="x-sr" role="status" data-ql-status></p>
-                        </div>
+                        <ol class="x-qsteps" data-steps hidden aria-label="Progress"><li>Products</li><li>Event</li><li>Your details</li></ol>
+                        <p class="x-sr" role="status" data-step-status></p>
 
-                        <div class="form-row2">
-                            <div class="form-group"><label for="contact-name">Full name *</label><input id="contact-name" type="text" name="name" placeholder="Jane Smith" required></div>
-                            <div class="form-group"><label for="contact-email">Email address *</label><input id="contact-email" type="email" name="email" placeholder="you@example.com" required></div>
-                        </div>
-                        <div class="form-row2">
-                            <div class="form-group"><label for="contact-phone">Phone number</label><input id="contact-phone" type="tel" name="phone" placeholder="0400 000 000"></div>
-                            <div class="form-group"><label for="contact-organisation">Organisation / club name</label><input id="contact-organisation" type="text" name="organisation" placeholder="e.g. Gymea FC"></div>
-                        </div>
-                        <div class="form-row2">
-                            <div class="form-group">
-                                <label for="contact-sport">Sport / category</label>
+                        <div data-step tabindex="-1">
+                        <div class="form-group">
+                                <label for="contact-sport">Sport or occasion</label>
                                 <select id="contact-sport" name="sport">
                                     <option value="">Select…</option>
                                     <option>Aussie Rules</option><option>Basketball</option><option>Cricket</option><option>Dance</option><option selected>Football</option><option>Netball</option><option>Oztag</option><option>Rugby</option>
                                     <option>Swimming</option><option>Athletics</option><option>Tennis</option>
                                     <option>Golf</option><option>Multi-sport</option><option>School</option>
                                     <option>Corporate</option><option>Other</option>
+                                </select>
+                            </div>
+                        <div class="x-ql" data-quote-list hidden>
+                            <p class="x-ql__h">Products for your quote <span>(optional)</span></p>
+                            <ul class="x-ql__items" data-ql-items></ul>
+                            <div class="x-ql__range" data-ql-range hidden>
+                                <p class="x-ql__lab">Tap to add</p>
+                                <ul class="x-ql__strip" data-ql-strip tabindex="0" aria-label="Products to choose from"></ul>
+                            </div>
+                            <div class="x-ql__add">
+                                <label for="quote-code">Seen one in a catalogue? Add its code</label>
+                                <div class="x-ql__row"><input id="quote-code" type="text" placeholder="e.g. A2030B" autocomplete="off" data-ql-code><button type="button" class="x-ql__btn" data-ql-add>Add</button></div>
+                            </div>
+                            <p class="x-sr" role="status" data-ql-status></p>
+                        </div>
+                        <div class="form-row2">
+                            <div class="form-group" data-ql-hide>
+                                <label for="contact-product_interest">Product interest</label>
+                                <select id="contact-product_interest" name="product_interest">
+                                    <option value="">Select…</option>
+                                    <option>Trophies</option><option>Medals</option><option>Plaques &amp; Shields</option>
+                                    <option>Perpetual Awards</option><option>Drinkware</option><option>Name Badges</option>
+                                    <option>Not sure yet</option>
                                 </select>
                             </div>
                             <div class="form-group" data-ql-hide>
@@ -148,18 +179,9 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="form-row2">
-                            <div class="form-group"><label for="contact-event_date">Event / presentation date</label><input id="contact-event_date" type="date" name="event_date"><p class="x-soon" role="status" data-soon hidden>That's close. Please call <a href="tel:0295401000">(02) 9540 1000</a> as well so we can check what's possible.</p></div>
-                            <div class="form-group" data-ql-hide>
-                                <label for="contact-product_interest">Product interest</label>
-                                <select id="contact-product_interest" name="product_interest">
-                                    <option value="">Select…</option>
-                                    <option>Trophies</option><option>Medals</option><option>Plaques &amp; Shields</option>
-                                    <option>Perpetual Awards</option><option>Drinkware</option><option>Name Badges</option>
-                                    <option>Not sure yet</option>
-                                </select>
-                            </div>
                         </div>
+                        <div data-step tabindex="-1">
+                        <div class="form-group"><label for="contact-event_date">Event / presentation date</label><input id="contact-event_date" type="date" name="event_date"><p class="x-soon" role="status" data-soon hidden>That's close. Please call <a href="tel:0295401000">(02) 9540 1000</a> as well so we can check what's possible.</p></div>
                         <div class="form-group">
                             <label for="contact-engraving">Engraving text</label>
                             <textarea id="contact-engraving" class="x-short" name="engraving" placeholder="Club name, award titles, year. Player names can come later."></textarea>
@@ -168,8 +190,19 @@
                             <label for="contact-message">Anything else we should know?</label>
                             <textarea id="contact-message" name="message" placeholder="Sizes, colours, budget or questions"></textarea>
                         </div>
+                        </div>
+                        <div data-step tabindex="-1">
+                        <div class="form-row2">
+                            <div class="form-group"><label for="contact-name">Full name *</label><input id="contact-name" type="text" name="name" placeholder="Jane Smith" required></div>
+                            <div class="form-group"><label for="contact-email">Email address *</label><input id="contact-email" type="email" name="email" placeholder="you@example.com" required></div>
+                        </div>
+                        <div class="form-row2">
+                            <div class="form-group"><label for="contact-phone">Phone number</label><input id="contact-phone" type="tel" name="phone" placeholder="0400 000 000"></div>
+                            <div class="form-group"><label for="contact-organisation">Organisation / club name</label><input id="contact-organisation" type="text" name="organisation" placeholder="e.g. Gymea FC"></div>
+                        </div>
                         <label class="x-optin"><input type="checkbox" name="marketing_opt_in" value="Yes"><span>Send me order-by dates and club offers by email or text. Opt out any time.</span></label>
-                        <button type="submit" class="form-submit">Send quote request</button>
+                        </div>
+                        <div class="x-stepnav"><button type="button" class="x-back" data-back hidden>Back</button><button type="submit" class="form-submit">Send quote request</button></div>
                         <p class="form-status" role="alert" hidden></p>
                     </form>
     <!-- @end quote-form -->

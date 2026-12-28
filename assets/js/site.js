@@ -68,7 +68,7 @@
     };
     // Any "Get a quote" link opens the modal on this page instead of leaving it
     document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href="contact.html#quote"]');
+      var a = e.target.closest && e.target.closest('a[href="contact.html#quote"], a[href="contact.html#quote-form"]');
       if (a) { e.preventDefault(); openModal(); }
     });
     $$('[data-modal-close]', modal).forEach(function (b) { b.addEventListener('click', closeModal); });
@@ -105,7 +105,7 @@
   var qSave = function () { try { localStorage.setItem(QKEY, JSON.stringify(quoteList)); } catch (e) {} };
   var qSay = function (msg) { $$('[data-ql-status]').forEach(function (n) { n.textContent = msg; }); };
   var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
-  var qLine = function (p) { return p.qty + ' x ' + (p.name ? p.name + ' (' + p.code + ')' : p.code) + (p.note ? ', ' + p.note : ''); };
+  var qLine = function (p) { return p.qty + ' x ' + (p.name ? p.name + (p.note && /\(/.test(p.note) ? '' : ' (' + p.code + ')') : p.code) + (p.note ? ', ' + p.note : p.sizes ? ', size to confirm' : ''); };
 
   var qDraw = function () {
     qForms.forEach(function (form) {
@@ -126,8 +126,20 @@
         var f = el('span', 'x-ql__fields');
         var q = el('input'); q.type = 'number'; q.min = 1; q.max = 9999; q.value = p.qty; q.inputMode = 'numeric'; q.setAttribute('aria-label', 'Quantity of ' + (p.name || p.code));
         q.addEventListener('change', function () { p.qty = Math.min(9999, Math.max(1, parseInt(q.value, 10) || 1)); q.value = p.qty; qSave(); });
-        var n = el('input'); n.type = 'text'; n.maxLength = 120; n.value = p.note || ''; n.placeholder = 'Size or colour'; n.setAttribute('aria-label', 'Size, colour or note for ' + (p.name || p.code));
-        n.addEventListener('input', function () { p.note = n.value.trim(); qSave(); });
+        var n;
+        if (p.sizes) {
+          n = el('select');
+          var medal = p.sizes.indexOf('|Gold|') > -1;
+          n.appendChild(new Option(medal ? 'Which medals?' : 'Size: not sure yet', ''));
+          p.sizes.split('|').forEach(function (z) { n.appendChild(new Option(z, z)); });
+          if (!medal) n.appendChild(new Option('A mix of sizes', 'a mix of sizes'));
+          n.value = p.note || '';
+          n.addEventListener('change', function () { p.note = n.value; qSave(); });
+        } else {
+          n = el('input'); n.type = 'text'; n.maxLength = 120; n.value = p.note || ''; n.placeholder = 'Size or colour';
+          n.addEventListener('input', function () { p.note = n.value.trim(); qSave(); });
+        }
+        n.setAttribute('aria-label', 'Size or colour for ' + (p.name || p.code));
         f.appendChild(el('span', 'x-ql__q', 'Qty')); f.appendChild(q); f.appendChild(n);
         li.appendChild(f);
         ul.appendChild(li);
@@ -140,26 +152,36 @@
       t.b.setAttribute('aria-pressed', on ? 'true' : 'false');
       t.b.textContent = on ? 'Added' : 'Add to quote';
     });
+    $$('[data-ql-strip] button').forEach(function (b) { b.setAttribute('aria-pressed', qIndex(b.getAttribute('data-code')) > -1 ? 'true' : 'false'); });
     $$('header .cta-button, .x-mbar__quote').forEach(function (a) { a.textContent = quoteList.length ? 'Your quote (' + quoteList.length + ')' : 'Get a quote'; });
+  };
+  // Short confirmation with a way straight to the form
+  var toast = null, toastT;
+  var qToast = function (p) {
+    if (!p.fromTile) return;
+    if (!toast) { toast = el('div', 'x-toast'); toast.appendChild(el('span')); var a = el('a', '', 'View your quote'); a.href = $('#quote form[data-quote-form]') ? '#quote-form' : 'contact.html#quote-form'; a.addEventListener('click', function () { toast.classList.remove('is-on'); }); toast.appendChild(a); document.body.appendChild(toast); }
+    toast.firstChild.textContent = p.name + ' added';
+    requestAnimationFrame(function () { toast.classList.add('is-on'); });
+    clearTimeout(toastT); toastT = setTimeout(function () { toast.classList.remove('is-on'); }, 5000);
   };
   var qToggle = function (p) {
     var i = qIndex(p.code);
     if (i > -1) { quoteList.splice(i, 1); qSay((p.name || p.code) + ' removed from your quote.'); }
-    else { quoteList.push({ code: p.code, name: p.name || '', img: p.img || '', qty: 1, note: '' }); qSay((p.name || p.code) + ' added to your quote.'); sgTrack('quote_item_added', { item: p.code.slice(0, 60), page: location.pathname }); }
-    qSave(); qDraw();
+    else { quoteList.push({ code: p.code, name: p.name || '', img: p.img || '', sizes: p.sizes || '', qty: 1, note: '' }); qSay((p.name || p.code) + ' added to your quote.'); sgTrack('quote_item_added', { item: p.code.slice(0, 60), page: location.pathname }); }
+    qSave(); qDraw(); if (i < 0) qToast(p);
   };
 
   $$('.x-prod').forEach(function (li) {
     var img = $('img', li), name = $('.x-prod__name', li), code = $('.x-prod__code', li);
     if (!name || !code) return;
-    var p = { code: code.textContent.trim(), name: /medals/.test(location.pathname) && img ? img.alt : name.textContent.trim(), img: img ? img.getAttribute('src') : '' };
+    var p = { code: code.textContent.trim(), name: /medals/.test(location.pathname) && img ? img.alt : name.textContent.trim(), img: img ? img.getAttribute('src') : '', sizes: li.getAttribute('data-sizes') || '', fromTile: true };
     var b = el('button', 'x-prod__add'); b.type = 'button'; b.setAttribute('aria-label', 'Add ' + p.name + ' to your quote');
     b.addEventListener('click', function () { qToggle(p); });
     li.appendChild(b);
     qTiles.push({ li: li, b: b, p: p });
   });
   // On pages with their own form, "Your quote" goes straight to it
-  if ($('#quote form[data-quote-form]')) $$('header .cta-button, .x-mbar__quote').forEach(function (a) { a.setAttribute('href', '#quote'); });
+  if ($('#quote form[data-quote-form]')) $$('header .cta-button, .x-mbar__quote').forEach(function (a) { a.setAttribute('href', '#quote-form'); });
   if (qTiles.length) $$('.x-prods__note').forEach(function (n) { n.textContent = "Tap the ones you like, then send them with your quote request. We'll confirm price and availability."; });
 
   qForms.forEach(function (form) {
@@ -179,6 +201,73 @@
       date.min = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
       if (soon) date.addEventListener('change', function () { var t = Date.parse(date.value + 'T00:00'); soon.hidden = !(t && t - Date.now() < 14 * 864e5); });
     }
+  });
+  // Pick products inside the form: the strip follows the sport chosen
+  var range = null;
+  var getRange = function (cb) {
+    if (range) return cb();
+    fetch('assets/js/products.json').then(function (r) { return r.json(); }).then(function (j) { range = j; cb(); }).catch(function () {});
+  };
+  var KIND = { School: ['Medals', 'Swimming', 'Athletics'], Corporate: ['Name badges'], 'Multi-sport': ['Medals'] };
+  qForms.forEach(function (form) {
+    var strip = $('[data-ql-strip]', form), wrap = $('[data-ql-range]', form), sport = $('[name="sport"]', form);
+    if (!strip || !sport || qTiles.length) return;
+    var draw = function () {
+      var want = KIND[sport.value] || [sport.value];
+      if (!sport.value) { wrap.hidden = true; return; }
+      getRange(function () {
+        strip.textContent = '';
+        range.filter(function (p) { return want.indexOf(p.s) > -1; }).forEach(function (p) {
+          var li = el('li'), b = el('button', 'x-ql__pick'); b.type = 'button'; b.setAttribute('data-code', p.c); b.setAttribute('aria-pressed', qIndex(p.c) > -1 ? 'true' : 'false');
+          var im = el('img'); im.src = p.i; im.alt = ''; im.width = 96; im.height = 96; im.loading = 'lazy';
+          b.appendChild(im); b.appendChild(el('span', '', p.n));
+          b.addEventListener('click', function () { qToggle({ code: p.c, name: p.n, img: p.i, sizes: p.z }); });
+          li.appendChild(b); strip.appendChild(li);
+        });
+        wrap.hidden = !strip.children.length; strip.scrollLeft = 0;
+      });
+    };
+    sport.addEventListener('change', draw);
+    form._range = draw; draw();
+  });
+
+  // Keep what's been typed if they leave to look at more products (this tab only)
+  var DKEY = 'sg_quote_draft', DF = ['sport', 'quantity', 'product_interest', 'event_date', 'engraving', 'message', 'name', 'email', 'phone', 'organisation'];
+  qForms.forEach(function (form) {
+    var d = {}; try { d = JSON.parse(sessionStorage.getItem(DKEY) || '{}') || {}; } catch (e) {}
+    DF.forEach(function (k) { var n = $('[name="' + k + '"]', form); if (n && d[k] && !(k === 'sport' && n.value)) { n.value = d[k]; } });
+    var dt = $('[name="event_date"]', form); if (dt && dt.value) dt.dispatchEvent(new Event('change'));
+    if (form._range) form._range();
+    form.addEventListener('input', function () { var o = {}; DF.forEach(function (k) { var n = $('[name="' + k + '"]', form); if (n && n.value) o[k] = n.value; }); try { sessionStorage.setItem(DKEY, JSON.stringify(o)); } catch (e) {} });
+  });
+
+  // Three short steps. Without JavaScript the whole form shows as one page.
+  qForms.forEach(function (form) {
+    var steps = $$('[data-step]', form), bar = $('[data-steps]', form), back = $('[data-back]', form), next = $('[type="submit"]', form), say = $('[data-step-status]', form);
+    if (steps.length < 2 || !bar) return;
+    var at = 0, last = steps.length - 1, sendLabel = next.textContent;
+    var show = function (i, move) {
+      at = i;
+      steps.forEach(function (s, k) { s.hidden = k !== i; });
+      $$('li', bar).forEach(function (l, k) { l.classList.toggle('is-done', k < i); if (k === i) l.setAttribute('aria-current', 'step'); else l.removeAttribute('aria-current'); });
+      back.hidden = i === 0; next.textContent = i === last ? sendLabel : 'Next';
+      if (move) {
+        say.textContent = 'Step ' + (i + 1) + ' of ' + steps.length + ', ' + $$('li', bar)[i].textContent;
+        steps[i].focus({ preventScroll: true });
+        if (bar.getBoundingClientRect().top < 90 || bar.getBoundingClientRect().top > innerHeight - 200) bar.scrollIntoView({ block: 'start' });
+        sgTrack('quote_step', { step: i + 1, page: location.pathname });
+      }
+    };
+    bar.hidden = false; form.noValidate = true;
+    back.addEventListener('click', function () { show(at - 1, true); });
+    form._advance = function () {
+      var code = $('[data-ql-code]', form); if (at === 0 && code && code.value.trim()) $('[data-ql-add]', form).click();
+      var bad = $$('input, select, textarea', steps[at]).filter(function (n) { return !n.disabled && !n.checkValidity(); })[0];
+      if (bad) { bad.reportValidity(); return true; }
+      if (at < last) { show(at + 1, true); return true; }
+      return false;
+    };
+    show(0, false);
   });
   qDraw();
   window.addEventListener('storage', function (e) { if (e.key === QKEY) { try { quoteList = JSON.parse(e.newValue || '[]'); } catch (x) {} qDraw(); } });
@@ -221,9 +310,10 @@
   $$('form[data-quote-form]').forEach(function (form) {
     var btn = $('[type="submit"]', form);
     var status = $('.form-status', form);
-    var label = btn ? btn.textContent : '';
+    var label = 'Send quote request';
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (form._advance && form._advance()) return;
       if (status) { status.hidden = true; status.textContent = ''; }
       if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
       var fail = function () {
@@ -235,7 +325,7 @@
         .then(function (json) {
           if (!json || !json.success) return fail();
           sgTrack('quote_submitted', { form: form.id, page: location.pathname, items: quoteList.length });
-          try { sessionStorage.setItem('sg_quote_sent', JSON.stringify(quoteList.map(qLine))); localStorage.removeItem(QKEY); } catch (e) {}
+          try { sessionStorage.setItem('sg_quote_sent', JSON.stringify(quoteList.map(qLine))); localStorage.removeItem(QKEY); sessionStorage.removeItem('sg_quote_draft'); } catch (e) {}
           var from = location.pathname.replace(/^\//, '') || 'index.html';
           window.location.href = 'thank-you.html?from=' + encodeURIComponent(from);
         })
