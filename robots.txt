@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /holding
 Disallow: /holding.html
 
 Sitemap: https://www.sportsgift.com.au/sitemap.xml

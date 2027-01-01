@@ -2,6 +2,8 @@
 
 Static HTML site deployed on Vercel from the `main` branch. No framework and no build step on Vercel.
 
+Pages are served without `.html` (`cleanUrls` in `vercel.json`): `medals.html` is `/medals`, and the old `.html` addresses redirect. Link to pages without the extension (`href="medals"`, home is `/`).
+
 ## Structure
 
 - `*.html` – one file per page. Page content sits inside `<main id="main">`.
@@ -29,7 +31,7 @@ Include options:
 
 ## Quote forms
 
-Every quote form has `data-quote-form` and posts to Web3Forms. On success the visitor goes to `thank-you.html`, which is how enquiries are counted in Vercel Analytics. On failure the form shows an error with the phone number.
+Every quote form has `data-quote-form` and posts to Web3Forms. On success the visitor goes to `/thank-you`, which is how enquiries are counted in Vercel Analytics. On failure the form shows an error with the phone number.
 
 ## Adding a page
 

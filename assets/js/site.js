@@ -23,7 +23,7 @@
     else if (/catalogues\/.*\.pdf$/.test(h)) sgTrack('catalogue_open', { file: h.split('/').pop() });
     else if (/facebook\.com|instagram\.com/.test(h)) sgTrack('social_click', { platform: h.indexOf('instagram') > -1 ? 'instagram' : 'facebook', page: location.pathname });
     else if (/google\.com\/maps|search\.google\.com\/local|g\.page|maps\.app\.goo\.gl/.test(h)) sgTrack('gbp_click', { page: location.pathname });
-    else if (/quote|custom-orders|contact\.html/i.test(h) || /quote|enquir/i.test(a.textContent)) sgTrack('cta_click', { link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60), page: location.pathname });
+    else if (/quote|custom-orders|contact(\.html)?\b/i.test(h) || /quote|enquir/i.test(a.textContent)) sgTrack('cta_click', { link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60), page: location.pathname });
   }, true);
 
   /* ---------- Header: scrolled state ---------- */
@@ -68,7 +68,7 @@
     };
     // Any "Get a quote" link opens the modal on this page instead of leaving it
     document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href="contact.html#quote"], a[href="contact.html#quote-form"]');
+      var a = e.target.closest && e.target.closest('a[href="contact#quote"], a[href="contact#quote-form"]');
       if (a) { e.preventDefault(); openModal(); }
     });
     $$('[data-modal-close]', modal).forEach(function (b) { b.addEventListener('click', closeModal); });
@@ -159,7 +159,7 @@
   var toast = null, toastT;
   var qToast = function (p) {
     if (!p.fromTile) return;
-    if (!toast) { toast = el('div', 'x-toast'); toast.appendChild(el('span')); var a = el('a', '', 'View your quote'); a.href = $('#quote form[data-quote-form]') ? '#quote-form' : 'contact.html#quote-form'; a.addEventListener('click', function () { toast.classList.remove('is-on'); }); toast.appendChild(a); document.body.appendChild(toast); }
+    if (!toast) { toast = el('div', 'x-toast'); toast.appendChild(el('span')); var a = el('a', '', 'View your quote'); a.href = $('#quote form[data-quote-form]') ? '#quote-form' : 'contact#quote-form'; a.addEventListener('click', function () { toast.classList.remove('is-on'); }); toast.appendChild(a); document.body.appendChild(toast); }
     toast.firstChild.textContent = p.name + ' added';
     requestAnimationFrame(function () { toast.classList.add('is-on'); });
     clearTimeout(toastT); toastT = setTimeout(function () { toast.classList.remove('is-on'); }, 5000);
@@ -326,8 +326,8 @@
           if (!json || !json.success) return fail();
           sgTrack('quote_submitted', { form: form.id, page: location.pathname, items: quoteList.length });
           try { sessionStorage.setItem('sg_quote_sent', JSON.stringify(quoteList.map(qLine))); localStorage.removeItem(QKEY); sessionStorage.removeItem('sg_quote_draft'); } catch (e) {}
-          var from = location.pathname.replace(/^\//, '') || 'index.html';
-          window.location.href = 'thank-you.html?from=' + encodeURIComponent(from);
+          var from = location.pathname.replace(/^\//, '') || 'home';
+          window.location.href = 'thank-you?from=' + encodeURIComponent(from);
         })
         .catch(fail);
     });

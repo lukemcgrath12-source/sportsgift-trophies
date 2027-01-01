@@ -31,7 +31,9 @@ const render = {
   header: (p) => {
     let html = partial('header');
     if (p.active) {
-      html = html.replace(`<a href="${p.active}">`, `<a href="${p.active}" aria-current="page">`);
+      // pages are served without .html (cleanUrls in vercel.json); the home page is "/"
+      const href = p.active === 'index.html' ? '/' : p.active.replace(/\.html$/, '');
+      html = html.replace(`<a href="${href}">`, `<a href="${href}" aria-current="page">`);
     }
     return html;
   },

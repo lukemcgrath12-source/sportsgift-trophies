@@ -119,7 +119,7 @@ section.sc{padding:0;margin:0}
   var box = el('section', 'sc', '<div class="sc-h"><div class="sc-t"><img src="/BRAND_ASSETS/sportsgift-logo-240.webp" alt="SportsGift Trophies" width="30" height="40"><a href="tel:' + TEL + '">' + ic('call') + 'Call</a><button type="button" class="sc-x" aria-label="Close chat">' + ic('x') + '</button></div>' +
     '<div class="sc-hi"><b>What are you organising<em>?</em></b><span>Tell our automated assistant and the team will come back with a quote.</span></div><div class="sc-p" aria-label="Details collected"><span>Awards</span><span>How many</span><span>Name</span><span>Email</span></div></div>' +
     '<div class="sc-l" aria-live="polite"></div><form class="sc-f"><input aria-label="Your message" placeholder="Or type it here" maxlength="500" autocomplete="off"><button aria-label="Send">' + ic('send') + '</button></form>' +
-    '<div class="sc-n">Automated, so it can get things wrong. <a href="/privacy.html">Privacy</a></div>');
+    '<div class="sc-n">Automated, so it can get things wrong. <a href="/privacy">Privacy</a></div>');
   box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'SportsGift assistant');
   document.body.appendChild(btn); document.body.appendChild(bd); document.body.appendChild(box);
   var log = box.querySelector('.sc-l'), form = box.querySelector('.sc-f'), inp = form.querySelector('input'), go = form.querySelector('button');
@@ -216,7 +216,7 @@ section.sc{padding:0;margin:0}
       var d = { name: L.name, email: email(L.email), phone: L.phone, organisation: L.club, engraving: L.engraving, message: [L.date && 'Date needed: ' + L.date, L.notes].filter(Boolean).join('\n') };
       if (L.sport) d.sport = L.sport; if (PRODUCTS.indexOf(L.product) > -1) d.product_interest = L.product; if (QTY.indexOf(L.quantity) > -1) d.quantity = L.quantity;
       try { sessionStorage.setItem('sg_quote_draft', JSON.stringify(d)); } catch (e) {}
-      ev('chat_handoff'); S.sent = true; save(); location.href = '/contact.html#quote'; return;
+      ev('chat_handoff'); S.sent = true; save(); location.href = '/contact#quote'; return;
     }
     var f = new FormData(), put = function (a, v) { if (v) f.append(a, v); };
     f.append('access_key', KEY); f.append('from_name', 'SportsGift website');

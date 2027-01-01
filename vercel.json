@@ -1,4 +1,6 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/ig",
@@ -12,127 +14,8 @@
     },
     {
       "source": "/catalogues/2026-main-catalogue.pdf",
-      "destination": "/products.html",
+      "destination": "/products",
       "permanent": true
-    },
-    {
-      "source": "/medals",
-      "destination": "/medals.html",
-      "permanent": true
-    },
-    {
-      "source": "/engraving",
-      "destination": "/engraving.html",
-      "permanent": true
-    },
-    {
-      "source": "/products",
-      "destination": "/products.html",
-      "permanent": true
-    },
-    {
-      "source": "/gallery",
-      "destination": "/gallery.html",
-      "permanent": true
-    },
-    {
-      "source": "/about",
-      "destination": "/about.html",
-      "permanent": true
-    },
-    {
-      "source": "/contact",
-      "destination": "/contact.html",
-      "permanent": true
-    },
-    {
-      "source": "/netball-trophies",
-      "destination": "/netball-trophies.html",
-      "permanent": true
-    },
-    {
-      "source": "/football-trophies",
-      "destination": "/football-trophies.html",
-      "permanent": true
-    },
-    {
-      "source": "/rugby-trophies",
-      "destination": "/rugby-trophies.html",
-      "permanent": true
-    },
-    {
-      "source": "/aussie-rules-trophies",
-      "destination": "/aussie-rules-trophies.html",
-      "permanent": true
-    },
-    {
-      "source": "/basketball-trophies",
-      "destination": "/basketball-trophies.html",
-      "permanent": true
-    },
-    {
-      "source": "/cricket-trophies",
-      "destination": "/cricket-trophies.html",
-      "permanent": true
-    },
-    {
-      "source": "/dance-trophies",
-      "destination": "/dance-trophies.html",
-      "permanent": true
-    },
-    {
-      "source": "/oztag-trophies",
-      "destination": "/oztag-trophies.html",
-      "permanent": true
-    },
-    {
-      "source": "/carnival-trophies",
-      "destination": "/carnival-trophies.html",
-      "permanent": true
-    },
-    {
-      "source": "/name-badges",
-      "destination": "/name-badges.html",
-      "permanent": true
-    },
-    {
-      "source": "/school-awards",
-      "destination": "/school-awards.html",
-      "permanent": true
-    },
-    {
-      "source": "/corporate-awards",
-      "destination": "/corporate-awards.html",
-      "permanent": true
-    },
-    {
-      "source": "/perpetual-trophies",
-      "destination": "/perpetual-trophies.html",
-      "permanent": true
-    },
-    {
-      "source": "/presentation-nights",
-      "destination": "/presentation-nights.html",
-      "permanent": true
-    },
-    {
-      "source": "/custom-orders",
-      "destination": "/custom-orders.html",
-      "permanent": true
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/links",
-      "destination": "/links.html"
-    },
-    {
-      "source": "/review",
-      "destination": "/review.html"
-    },
-    {
-      "source": "/google-review",
-      "destination": "/google-review.html"
     }
   ],
   "headers": [
