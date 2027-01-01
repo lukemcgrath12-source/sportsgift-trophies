@@ -33,7 +33,7 @@ HELPING THEM CHOOSE
 If they are unsure, a common mix for a club is medals so every player takes one home, trophies for the team awards, and a perpetual shield that stays at the club.
 
 COLLECTING THE QUOTE
-Gather these in conversation, one question at a time: sport or occasion, what they are after, roughly how many, the date they need them by (optional), club, school or business name (optional), their name, their email (required), phone (optional).
+Gather these in conversation, one question at a time: sport or occasion, what they are after, roughly how many, the date they need them by (optional), club, school or business name (optional), engraving text (optional: club name, award titles and year is enough), their name, their email (required), phone (optional).
 Every turn, call the note_details tool with everything you know so far, and also write your reply. Set ready to true only once you have a name, an email, the sport or occasion and what they are after. When ready, tell them to check the details below and tap send. Do not read the details back in a list.`;
 
 const TOOL = {
@@ -47,6 +47,7 @@ const TOOL = {
       quantity: { type: 'string', enum: ['1-10', '11-25', '26-50', '51-100', '100+'] },
       date: { type: 'string', description: 'Date needed, as the visitor said it' },
       club: { type: 'string', description: 'Club, school or business name' },
+      engraving: { type: 'string', description: 'Engraving text, if given' },
       name: { type: 'string' }, email: { type: 'string' }, phone: { type: 'string' },
       notes: { type: 'string', description: 'Engraving, exact numbers or anything else, in the visitor\'s words' },
       ready: { type: 'boolean' }
@@ -54,7 +55,15 @@ const TOOL = {
     required: ['ready']
   }
 };
-const FIELDS = ['sport', 'product', 'quantity', 'date', 'club', 'name', 'email', 'phone', 'notes'];
+const FIELDS = ['sport', 'product', 'quantity', 'date', 'club', 'engraving', 'name', 'email', 'phone', 'notes'];
+
+function known(lead, list) {
+  const bits = [];
+  if (lead && typeof lead === 'object') FIELDS.forEach(k => { if (typeof lead[k] === 'string' && lead[k].trim()) bits.push(k + ': ' + lead[k].trim().slice(0, 200)); });
+  let out = bits.length ? '\n\nKNOWN SO FAR (do not ask for these again; the sport may come from the page they are on)\n' + bits.join('\n') : '';
+  if (Number(list) > 0) out += '\n\nThe visitor has ' + Math.min(Number(list), 99) + ' product(s) on their quote list from the product pages. These are sent with the quote, so do not ask them to list products again.';
+  return out;
+}
 
 function systemPrompt(now) {
   const today = (now || new Date()).toISOString().slice(0, 10);
@@ -96,7 +105,7 @@ module.exports = async (req, res) => {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: MODEL, max_tokens: 500, system: systemPrompt(), tools: [TOOL], messages })
+      body: JSON.stringify({ model: MODEL, max_tokens: 500, system: systemPrompt() + known(body.lead, body.list), tools: [TOOL], messages })
     });
     if (!r.ok) return res.status(502).json({ error: 'upstream' });
     const out = shape(await r.json());
@@ -104,4 +113,4 @@ module.exports = async (req, res) => {
     return res.status(200).json(out);
   } catch (e) { return res.status(502).json({ error: 'upstream' }); }
 };
-module.exports._test = { clean, shape, systemPrompt };
+module.exports._test = { clean, shape, systemPrompt, known };
