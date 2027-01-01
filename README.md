@@ -8,7 +8,7 @@ Static HTML site deployed on Vercel from the `main` branch. No framework and no 
 - `assets/css/sg.css` – all site styles, one file. Fonts are Oswald (headings, buttons) and Source Sans 3 (body), self-hosted in `assets/fonts/`.
 - `assets/js/site.js` – all site behaviour: menu, quote modal, FAQ, quote forms, catalogue filter, gallery lightbox, tracking.
 - `assets/js/sg-chat.js` – the chat assistant (same build as the LPS one). Collects quote details and emails them through Web3Forms. Only sportsgift.com.au sends; previews show the card but send nothing. On phones it adds a Chat button to the bottom bar instead of a floating button. It reads the page's sport, shows products from `assets/js/products.json`, and sends the visitor's quote list with the chat.
-- `assets/js/sg-engrave.js` – the engraving preview on `engraving.html` (`#preview`): award, plate finish, lettering and three lines of wording drawn as SVG. Its button carries the wording into the quote form through the `sg_quote_draft` store.
+- `assets/js/sg-engrave.js` – the engraving preview on `engraving.html` (`#preview`): pick one of four real trophies from the range, lettering and three lines of wording, drawn onto the plate of the product photo. Its button adds the trophy to the quote list and carries the wording into the quote form.
 - `api/chat.js` – optional AI replies for the assistant. Needs `ANTHROPIC_API_KEY` in Vercel. Without it the assistant uses its scripted questions.
 - `_partials/` – shared markup that appears on every page: `head`, `header`, `footer`, `mbar` (phone action bar) and `quote-form`.
 - `tools/build.mjs` – copies the partials into every page.
