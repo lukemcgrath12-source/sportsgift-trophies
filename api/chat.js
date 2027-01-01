@@ -116,7 +116,7 @@ module.exports = async (req, res) => {
       headers: { 'content-type': 'application/json', 'anthropic-version': '2023-06-01', ...auth },
       body: JSON.stringify({ model: key ? DIRECT_MODEL : GATEWAY_MODEL, max_tokens: 600, system: systemPrompt() + known(body.lead, body.list), tools: [TOOL], tool_choice: { type: 'tool', name: 'note_details' }, messages })
     });
-    if (!r.ok) { console.error('chat upstream', r.status, (await r.text()).slice(0, 300)); return res.status(502).json({ error: 'upstream' }); }
+    if (!r.ok) { const why = (await r.text()).slice(0, 300); console.error('chat upstream', r.status, why); return res.status(502).json({ error: 'upstream', ...(process.env.VERCEL_ENV === 'preview' ? { status: r.status, why } : {}) }); }
     const out = shape(await r.json());
     if (!out.reply) return res.status(502).json({ error: 'empty' });
     return res.status(200).json(out);
