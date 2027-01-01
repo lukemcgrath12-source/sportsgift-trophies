@@ -7,6 +7,8 @@ Static HTML site deployed on Vercel from the `main` branch. No framework and no 
 - `*.html` – one file per page. Page content sits inside `<main id="main">`.
 - `assets/css/sg.css` – all site styles, one file.
 - `assets/js/site.js` – all site behaviour: menu, quote modal, FAQ, quote forms, catalogue filter, gallery lightbox, tracking.
+- `assets/js/sg-chat.js` – the chat assistant (same build as the LPS one). Collects quote details and emails them through Web3Forms. Only sportsgift.com.au sends; previews show the card but send nothing.
+- `api/chat.js` – optional AI replies for the assistant. Needs `ANTHROPIC_API_KEY` in Vercel. Without it the assistant uses its scripted questions.
 - `_partials/` – shared markup that appears on every page: `head`, `header`, `footer`, `mbar` (phone action bar) and `quote-form`.
 - `tools/build.mjs` – copies the partials into every page.
 - `catalogues/` – supplier PDF catalogues. `assets/images/catalogues/` holds their cover images.
