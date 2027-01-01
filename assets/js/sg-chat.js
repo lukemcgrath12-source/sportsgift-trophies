@@ -66,7 +66,12 @@
 .sc-k button{background:#2BBCD6;color:#0A3D61}
 .sc-t>img{height:40px;border-radius:6px}
 .sc-k select{display:block;width:100%;margin-top:4px;padding:11px 13px;border:1px solid transparent;border-radius:13px;background:#fff;color:#1B2B36;font-size:16px;font-weight:500}
-.sc-q button{border-color:#1874AA}`;
+.sc-q button{border-color:#1874AA}
+section.sc{padding:0;margin:0}
+.sc-b i,.sc-who i{border-radius:50%;background:#fff;box-shadow:0 0 0 2px #fff}
+.sc-b img,.sc-who img{object-fit:contain;border-radius:0;padding:4px}
+.sc-m>img{background:none;border-radius:0;object-fit:contain}
+.sc-t>img{height:44px;width:auto;padding:4px 6px;background:#fff;border-radius:10px}`;
   document.head.appendChild(css);
 
   var IC = { quote: '<path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4"/>', help: '<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.400-1 1-1 1.700M12 17h.010"/>', cup: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6M10 17h4"/>', star: '<path d="M12 3.500l2.600 5.300 5.900.900-4.300 4.100 1 5.800L12 16.900 6.800 19.600l1-5.800L3.500 9.700l5.900-.900z"/>', call: '<path d="M22 16.920v3a2 2 0 0 1-2.180 2 19.800 19.800 0 0 1-8.630-3.070 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.120 4.180 2 2 0 0 1 4.110 2h3a2 2 0 0 1 2 1.720c.13.960.36 1.900.7 2.810a2 2 0 0 1-.45 2.110L8.090 9.910a16 16 0 0 0 6 6l1.270-1.270a2 2 0 0 1 2.110-.45c.91.340 1.850.570 2.810.700A2 2 0 0 1 22 16.920z"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', send: '<path d="M12 19V5M6 11l6-6 6 6"/>', tick: '<path d="M5 12.500l4.500 4.500L19 7.500"/>' };
