@@ -229,7 +229,7 @@ section.sc{padding:0;margin:0}
       if (!j || !j.success) throw 0;
       if (typeof window.sgTrack === 'function') window.sgTrack('quote_submitted', { form: 'website_chat', page: location.pathname, items: ql.length }); else ev('generate_lead', { form_name: 'website_chat' });
       try { localStorage.removeItem(QK); window.dispatchEvent(new StorageEvent('storage', { key: QK, newValue: '[]' })); } catch (e) {}
-      done((hot ? CLOSE + ' ' : '') + after, "Thanks, we've got it");
+      done((hot ? CLOSE + ' ' : '') + after + ' Got a logo? Email it to sales@sportsgift.com.au.', "Thanks, we've got it");
     }).catch(function () { b.disabled = false; b.textContent = 'Try again'; er.textContent = "That didn't send. Try again, or call " + TELS + '.'; });
   }
 

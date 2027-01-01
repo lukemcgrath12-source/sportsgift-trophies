@@ -1,10 +1,14 @@
-// SportsGift website assistant: AI replies for sg-chat.js (Vercel function, Node 20).
-// Needs ANTHROPIC_API_KEY in the Vercel project. Without it this returns an error
-// and the widget carries on with its scripted backup, so the chat still works.
-// Request:  { messages: [{ r: 'u' | 'a', t: 'text' }] }
+// SportsGift website assistant: AI replies for sg-chat.js (Vercel function).
+// Runs on Vercel AI Gateway using the project's own sign-in token, so there is no key to store.
+// The free tier is $5 of use a month. If it runs out, or anything fails, this returns an error
+// and the widget carries on with its scripted questions.
+// To use an Anthropic key instead, set ANTHROPIC_API_KEY in the Vercel project.
+// Request:  { messages: [{ r: 'u' | 'a', t: 'text' }], lead, list }
 // Response: { reply, lead: { sport, product, quantity, date, club, name, email, phone, notes }, ready }
 
-const MODEL = process.env.SG_CHAT_MODEL || 'claude-haiku-5-5';
+const DIRECT_MODEL = process.env.SG_CHAT_MODEL || 'claude-haiku-5-5';
+const GATEWAY_MODEL = process.env.SG_CHAT_GATEWAY_MODEL || 'anthropic/claude-haiku-5.5';
+const SITE = /^https:\/\/(www\.)?sportsgift\.com\.au$|^https:\/\/sportsgift-trophies-[a-z0-9-]+\.vercel\.app$/;
 const REOPEN = '2027-01-13';
 
 const SYSTEM = `You are the automated assistant on the SportsGift Trophies website. SportsGift Trophies is a trophy and engraving shop at 79 Gymea Bay Rd, Gymea NSW 2227.
@@ -34,14 +38,15 @@ If they are unsure, a common mix for a club is medals so every player takes one 
 
 COLLECTING THE QUOTE
 Gather these in conversation, one question at a time: sport or occasion, what they are after, roughly how many, the date they need them by (optional), club, school or business name (optional), engraving text (optional: club name, award titles and year is enough), their name, their email (required), phone (optional).
-Every turn, call the note_details tool with everything you know so far, and also write your reply. Set ready to true only once you have a name, an email, the sport or occasion and what they are after. When ready, tell them to check the details below and tap send. Do not read the details back in a list.`;
+Every turn, call the note_details tool once, with everything you know so far and your reply to the visitor in its reply field. Set ready to true only once you have a name, an email, the sport or occasion and what they are after. When ready, tell them to check the details below and tap send. Do not read the details back in a list.`;
 
 const TOOL = {
   name: 'note_details',
-  description: 'Record the quote details collected so far. Call on every turn alongside your reply.',
+  description: 'Reply to the visitor and record the quote details collected so far. Call on every turn.',
   input_schema: {
     type: 'object',
     properties: {
+      reply: { type: 'string', description: 'Your reply to the visitor, one to three short sentences, plain text' },
       sport: { type: 'string', description: 'Sport or occasion' },
       product: { type: 'string', enum: ['Trophies', 'Medals', 'Plaques & Shields', 'Perpetual Awards', 'Drinkware', 'Name Badges', 'Not sure yet'] },
       quantity: { type: 'string', enum: ['1-10', '11-25', '26-50', '51-100', '100+'] },
@@ -52,7 +57,7 @@ const TOOL = {
       notes: { type: 'string', description: 'Engraving, exact numbers or anything else, in the visitor\'s words' },
       ready: { type: 'boolean' }
     },
-    required: ['ready']
+    required: ['reply', 'ready']
   }
 };
 const FIELDS = ['sport', 'product', 'quantity', 'date', 'club', 'engraving', 'name', 'email', 'phone', 'notes'];
@@ -86,28 +91,32 @@ function clean(messages) {
 
 function shape(data) {
   const blocks = Array.isArray(data && data.content) ? data.content : [];
-  const reply = blocks.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+  const text = blocks.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
   const tool = blocks.find(b => b.type === 'tool_use' && b.name === 'note_details');
   const lead = {}, inp = (tool && tool.input) || {};
   FIELDS.forEach(k => { if (typeof inp[k] === 'string' && inp[k].trim()) lead[k] = inp[k].trim().slice(0, 400); });
+  const reply = (typeof inp.reply === 'string' && inp.reply.trim()) || text;
   const ready = !!(inp.ready && lead.name && /\S+@\S+\.\S+/.test(lead.email || ''));
   return { reply: reply || (ready ? 'Check the details below and tap send.' : ''), lead, ready };
 }
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method_not_allowed' });
-  if (!process.env.ANTHROPIC_API_KEY) return res.status(503).json({ error: 'not_configured' });
+  if (!SITE.test(req.headers.origin || '')) return res.status(403).json({ error: 'forbidden' });
+  const key = process.env.ANTHROPIC_API_KEY, token = req.headers['x-vercel-oidc-token'];
+  if (!key && !token) return res.status(503).json({ error: 'not_configured' });
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = null; } }
   const messages = clean(body && body.messages);
   if (!messages) return res.status(400).json({ error: 'bad_request' });
   try {
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: MODEL, max_tokens: 500, system: systemPrompt() + known(body.lead, body.list), tools: [TOOL], messages })
+    const auth = key ? { 'x-api-key': key } : { authorization: 'Bearer ' + token };
+    const r = await fetch(key ? 'https://api.anthropic.com/v1/messages' : 'https://ai-gateway.vercel.sh/v1/messages', {
+      method: 'POST', signal: AbortSignal.timeout(20000),
+      headers: { 'content-type': 'application/json', 'anthropic-version': '2023-06-01', ...auth },
+      body: JSON.stringify({ model: key ? DIRECT_MODEL : GATEWAY_MODEL, max_tokens: 600, system: systemPrompt() + known(body.lead, body.list), tools: [TOOL], tool_choice: { type: 'tool', name: 'note_details' }, messages })
     });
-    if (!r.ok) return res.status(502).json({ error: 'upstream' });
+    if (!r.ok) { console.error('chat upstream', r.status, (await r.text()).slice(0, 300)); return res.status(502).json({ error: 'upstream' }); }
     const out = shape(await r.json());
     if (!out.reply) return res.status(502).json({ error: 'empty' });
     return res.status(200).json(out);
