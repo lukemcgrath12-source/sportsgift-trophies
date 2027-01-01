@@ -784,3 +784,23 @@ section.x-hero { padding-top: 110px; padding-bottom: 110px; }
 h1 { text-transform: uppercase; }
 h1, h2, h3 { letter-spacing: 0 !important; }
 body { font-size: 17px; }
+
+/* ===== Engraving preview (engraving.html) ===== */
+.x-engrave__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.x-engrave__stage { background: radial-gradient(120% 90% at 50% 20%, #fff 0%, #E9F1F6 100%); border: 1px solid var(--line); border-radius: 24px; padding: 24px 24px 18px; text-align: center; position: sticky; top: 110px; }
+.x-engrave__stage svg { display: block; width: 100%; max-width: 380px; height: auto; margin: 0 auto; }
+.x-engrave__note, .x-engrave__small { font-size: 13.5px; color: var(--text-light); margin: 12px 0 0; line-height: 1.5; }
+.x-engrave__panel { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 26px; }
+.x-engrave__panel fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+.x-engrave__panel legend { font-size: 11.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--navy); margin-bottom: 8px; padding: 0; }
+.x-engrave__opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.x-engrave__opts button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--line); border-radius: 9999px; background: #fff; color: var(--deep); font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 15px; cursor: pointer; transition: background .2s, border-color .2s; }
+.x-engrave__opts button i { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+.x-engrave__opts button[aria-pressed="true"] { background: var(--deep); border-color: var(--deep); color: #fff; }
+.x-engrave__panel .form-group { margin-bottom: 14px; }
+.x-engrave__panel .x-btn { width: 100%; justify-content: center; text-align: center; margin-top: 6px; }
+@media (max-width: 860px) { .x-engrave__grid { grid-template-columns: 1fr; gap: 18px; } .x-engrave__stage { position: static; padding: 16px 16px 12px; } .x-engrave__stage svg { max-width: 300px; } .x-engrave__panel { padding: 20px; } }
+
+/* ===== Gallery captions ===== */
+.x-g { position: relative; }
+.x-g__cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 14px 12px; background: linear-gradient(transparent, rgba(10,61,97,.82)); color: #fff; font-family: 'Source Sans 3', sans-serif; font-size: 14.5px; font-weight: 600; line-height: 1.3; text-align: left; pointer-events: none; }
